@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sara | A Symphony of Love</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --light-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --dark-gradient: linear-gradient(135deg, #5f72bd 0%, #9b23ea 100%);
+            --text: #333;
+            --light-text: #fff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            position: relative;
+            display: inline-block;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 3px;
+            background: var(--accent-gradient);
+            bottom: -10px;
+            left: 20%;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            background: var(--dark-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--light-text);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--light-gradient);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(102, 126, 234, 0.7), rgba(118, 75, 162, 0.7)), url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80') no-repeat center center/cover;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1.5s ease;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            background: none;
+            -webkit-background-clip: initial;
+            background-clip: initial;
+            color: var(--light-text);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent-gradient);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+        
+        .about-image {
+            flex: 1;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(95, 114, 189, 0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Love Language Section */
+        .love-language {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .love-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .love-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .love-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .love-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .love-card h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .love-card p {
+            font-style: italic;
+            color: #666;
+        }
+        
+        /* Quote Section */
+        .quote {
+            padding: 5rem 0;
+            background: var(--dark-gradient);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quote-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .quote-text::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            left: -2rem;
+            top: -1rem;
+            opacity: 0.3;
+        }
+        
+        .quote-text::after {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            right: -2rem;
+            bottom: -2rem;
+            opacity: 0.3;
+        }
+        
+        .quote-author {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #ffecd2;
+        }
+        
+        .copyright {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Floating Emojis */
+        .floating-emojis {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: float 8s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.6;
+            }
+            25% {
+                transform: translateY(-20px) rotate(5deg);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-40px) rotate(-5deg);
+                opacity: 0.4;
+            }
+            75% {
+                transform: translateY(-20px) rotate(3deg);
+                opacity: 0.7;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--primary-gradient);
+                padding: 1rem 0;
+                display: none;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+            
+            .emoji {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Sara</div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#love-language">Love Language</a></li>
+                </ul>
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-emojis">
+            <span class="emoji" style="left: 10%; top: 20%; animation-delay: 0s;">🌹</span>
+            <span class="emoji" style="left: 20%; top: 70%; animation-delay: 1s;">💍</span>
+            <span class="emoji" style="left: 80%; top: 30%; animation-delay: 2s;">🥂</span>
+            <span class="emoji" style="left: 70%; top: 80%; animation-delay: 3s;">🎀</span>
+            <span class="emoji" style="left: 40%; top: 10%; animation-delay: 4s;">🫀</span>
+            <span class="emoji" style="left: 60%; top: 60%; animation-delay: 5s;">🍬</span>
+        </div>
+        <div class="hero-content">
+            <h1>Sara</h1>
+            <p>A symphony of love, grace, and beauty</p>
+            <a href="#about" class="btn">Discover Her World</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Sara</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>A Soul of Grace</h3>
+                    <p>There are some souls that carry a quiet magic within them, and hers is one of those rare ones. Every glance she shares feels like a poem unspoken, every smile a melody that softens even the hardest of days. The way her presence fills a room is not loud, yet it lingers deeply, leaving behind a warmth I can never forget.</p>
+
+<p>Her beauty is not just in the way her hair falls gently or how her eyes shine like they hold galaxies within them. It is also in the softness of her voice, the curve of her laughter, and the innocent little gestures that make her so endearing. Even the smallest details—her hands, the way she tilts her head, the charm in her quiet pauses—become unforgettable moments.</p>
+<p>
+There is a kind of elegance in her that words can barely capture. It lives in the grace of her movements, in the purity of her thoughts, and in the way she carries herself with both simplicity and depth. Every feature of hers, from her lips to her smile, feels like it was crafted with care, a masterpiece painted by life itself.
+</p>
+<p>
+What touches me most are the little things—the playful innocence in her naughtiest acts, the way her curiosity shines, and how her words often hold more meaning than she realizes. These small, unplanned moments create the most beautiful memories, ones I want to hold close forever.</p>
+<p>
+To me, she is more than just someone I admire—she is comfort, inspiration, and love all woven together. In her, I see a reflection of kindness and beauty that makes my world brighter. And sometimes, when I whisper her name, Sara, it feels like I’m calling out to the very soul of grace itself.</p>
+                </div>
+                <div class="about-image">
+                    <img src="assets/media/first.jpg" alt="#sara pics">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="floating-emojis">
+            <span class="emoji" style="left: 5%; top: 15%; animation-delay: 0.5s;">🍭</span>
+            <span class="emoji" style="left: 85%; top: 25%; animation-delay: 1.5s;">🎐</span>
+            <span class="emoji" style="left: 15%; top: 75%; animation-delay: 2.5s;">🫆</span>
+            <span class="emoji" style="left: 75%; top: 65%; animation-delay: 3.5s;">🌹</span>
+            <span class="emoji" style="left: 45%; top: 40%; animation-delay: 4.5s;">💍</span>
+        </div>
+        <div class="container">
+            <div class="section-title">
+                <h2>Gallery</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/media/secound.jpg" alt="sara pics">
+                    <div class="gallery-overlay">
+                        <h3>Embracing Nature</h3>
+                        <p>Finding peace in the beauty of the natural world</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/media/third.jpg" alt="sara pics">
+                    <div class="gallery-overlay">
+                        <h3>Inner Strength</h3>
+                        <p>A reflection of resilience and grace</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/media/forth.jpg" alt="sara pics">
+                    <div class="gallery-overlay">
+                        <h3>Creative Spirit</h3>
+                        <p>Expressing the soul through art and imagination</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/media/fifth.jpg" alt="sara pics">
+                    <div class="gallery-overlay">
+                        <h3>Adventurous Heart</h3>
+                        <p>Exploring the world with curiosity and wonder</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/media/sixth.jpg" alt="sara pics">
+                    <div class="gallery-overlay">
+                        <h3>Quiet Moments</h3>
+                        <p>Finding stillness in a busy world</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/media/seventh.jpg" alt="sara pics">
+                    <div class="gallery-overlay">
+                        <h3>Joyful Soul</h3>
+                        <p>Celebrating life's simple pleasures</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Language Section -->
+    <section class="love-language" id="love-language">
+        <div class="floating-emojis">
+            <span class="emoji" style="left: 8%; top: 25%; animation-delay: 0.2s;">🫀</span>
+            <span class="emoji" style="left: 25%; top: 80%; animation-delay: 1.2s;">🍬</span>
+            <span class="emoji" style="left: 75%; top: 15%; animation-delay: 2.2s;">🍭</span>
+            <span class="emoji" style="left: 90%; top: 70%; animation-delay: 3.2s;">🎀</span>
+            <span class="emoji" style="left: 50%; top: 50%; animation-delay: 4.2s;">🥂</span>
+            <span class="emoji" style="left: 35%; top: 35%; animation-delay: 5.2s;">🫆</span>
+        </div>
+        <div class="container">
+            <div class="section-title">
+                <h2>The Language of Love</h2>
+            </div>
+            <div class="love-content">
+                <div class="love-card">
+                    <div class="love-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Care</h3>
+                    <p>In every gesture, every word, every thought, Sara embodies the purest form of care. Her nurturing spirit creates a sanctuary where hearts feel safe and souls are nourished.</p>
+                </div>
+                <div class="love-card">
+                    <div class="love-icon">
+                        <i class="fas fa-candy-cane"></i>
+                    </div>
+                    <h3>Sweetness</h3>
+                    <p>Like honey to the soul, Sara's sweetness permeates every interaction. Her gentle words and kind actions are a balm that heals and uplifts all who cross her path.</p>
+                </div>
+                <div class="love-card">
+                    <div class="love-icon">
+                        <i class="fas fa-dove"></i>
+                    </div>
+                    <h3>Love</h3>
+                    <p>Sara's love is a boundless ocean, deep and vast. It flows freely, touching lives with its warmth and transforming ordinary moments into extraordinary memories.</p>
+                </div>
+                <div class="love-card">
+                    <div class="love-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Loyalty</h3>
+                    <p>Steadfast as the northern star, Sara's loyalty is unwavering. She stands as a pillar of strength, a constant presence in the ever-changing tides of life.</p>
+                </div>
+                <div class="love-card">
+                    <div class="love-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Compassion</h3>
+                    <p>Sara's compassion knows no bounds. She sees with her heart, understanding the unspoken needs of others and offering comfort without judgment or expectation.</p>
+                </div>
+                <div class="love-card">
+                    <div class="love-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Joy</h3>
+                    <p>Like sunshine breaking through clouds, Sara's joy radiates warmth and light. Her laughter is contagious, her smile a beacon that brightens even the darkest days.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote">
+        <div class="floating-emojis">
+            <span class="emoji" style="left: 15%; top: 30%; animation-delay: 0.7s;">🌹</span>
+            <span class="emoji" style="left: 70%; top: 20%; animation-delay: 1.7s;">💍</span>
+            <span class="emoji" style="left: 30%; top: 70%; animation-delay: 2.7s;">🎐</span>
+            <span class="emoji" style="left: 80%; top: 60%; animation-delay: 3.7s;">🥂</span>
+        </div>
+        <div class="container">
+            <div class="quote-content">
+                <p class="quote-text">"Her grace is not just in the way she looks, but in the way she makes the world softer, brighter, and endlessly beautiful."</p>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="floating-emojis">
+            <span class="emoji" style="left: 10%; top: 40%; animation-delay: 0.3s;">🍬</span>
+            <span class="emoji" style="left: 25%; top: 70%; animation-delay: 1.3s;">🍭</span>
+            <span class="emoji" style="left: 60%; top: 30%; animation-delay: 2.3s;">🫀</span>
+            <span class="emoji" style="left: 80%; top: 60%; animation-delay: 3.3s;">🎀</span>
+            <span class="emoji" style="left: 40%; top: 80%; animation-delay: 4.3s;">🫆</span>
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">itxme_.sara_</div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Sara. All rights reserved. Crafted with love and admiration.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                navMenu.classList.remove('show');
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
